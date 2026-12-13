@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GridSense · My energy</title>
+  <link rel="stylesheet" href="/assets.css">
+  <script defer src="/dashboard.js"></script>
+</head>
+<body data-view="consumer">
+  <header class="topbar">
+    <a class="brand" href="/consumer"><span class="brand-mark">G</span><span>GRID<span class="brand-accent">SENSE</span><small>YOUR ENERGY, IN REAL TIME</small></span></a>
+    <nav><a href="/ops">Control room</a><a class="active" href="/consumer">Customer app</a></nav>
+    <div class="live"><i></i><span id="connection">CONNECTING</span></div>
+  </header>
+  <main class="shell consumer-shell">
+    <section class="page-heading">
+      <div><p class="eyebrow">GOOD EVENING · GRID-SMART CHARGING</p><h1>Your energy, live.</h1><p class="subheading">Usage and charging status update as your meter reports in.</p></div>
+      <label class="meter-picker">YOUR METER <select id="meter-select"></select></label>
+    </section>
+    <section class="consumer-hero">
+      <div class="usage-card panel">
+        <div class="panel-heading"><div><p class="eyebrow">TODAY'S USAGE</p><h2>Energy consumed</h2></div><span class="live-tag"><i></i> LIVE</span></div>
+        <div class="usage-value"><strong id="kwh">0.000</strong><span>kWh</span></div>
+        <div class="usage-track"><span id="usage-fill"></span></div>
+        <div class="usage-bottom"><span>Estimated bill</span><strong id="bill">₹0.00</strong></div>
+      </div>
+      <div class="status-card panel"><p class="eyebrow">GRID-SMART CHARGING</p><div class="status-icon" id="status-icon">↗</div><h2 id="charger-status">Monitoring your connection</h2><p id="status-copy">GridSense is balancing demand across your local transformer.</p><div class="tariff"><span>Current tariff</span><strong id="tariff">₹0.32 <small>/ kWh</small></strong></div></div>
+    </section>
+    <section class="content-grid consumer-content">
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR CONNECTION</p><h2>Live meter reading</h2></div><span class="pill"><i></i> LIVE</span></div>
+        <div class="reading-grid"><div><span>VOLTAGE</span><strong id="voltage">— <small>V</small></strong></div><div><span>POWER</span><strong id="power">— <small>kW</small></strong></div><div><span>LAST READING</span><strong id="reading-time">Waiting</strong></div></div>
+        <div class="connection-note"><i class="dot dot-green"></i><span>Live connection via GridSense smart meter</span></div>
+      </article>
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>Book a charging slot</h2></div></div>
+        <form id="booking-form" class="booking-form"><label>Station<select id="station-select"></select></label><label>Time slot<select id="slot-select"><option>18:00–19:00</option><option>19:00–20:00</option><option>20:00–21:00</option><option>21:00–22:00</option></select></label><button class="primary-button" type="submit">Reserve a slot <span>→</span></button><p id="booking-message" class="form-message"></p></form>
+      </article>
+    </section>
+    <section class="panel booking-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR PLAN</p><h2>Upcoming bookings</h2></div></div><div id="bookings" class="booking-list"><span class="empty-state">No charging slots reserved yet.</span></div></section>
+    <footer><span>GRIDSENSE · ENERGY THAT WORKS WITH YOU</span><span>Usage is estimated from your latest simulator-backed meter events.</span></footer>
+  </main>
+</body>
+</html>
+

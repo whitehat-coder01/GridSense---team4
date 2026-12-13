@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GridSense · Control room</title>
+  <link rel="stylesheet" href="/assets.css">
+  <script defer src="/dashboard.js"></script>
+</head>
+<body data-view="ops">
+  <header class="topbar">
+    <a class="brand" href="/ops"><span class="brand-mark">G</span><span>GRID<span class="brand-accent">SENSE</span><small>LIVE GRID INTELLIGENCE</small></span></a>
+    <nav><a class="active" href="/ops">Control room</a><a href="/consumer">Customer app</a></nav>
+    <div class="live"><i></i><span id="connection">CONNECTING</span></div>
+  </header>
+  <main class="shell">
+    <section class="page-heading">
+      <div><p class="eyebrow">NAVI MUMBAI · DISTRIBUTION NETWORK</p><h1>Grid control room</h1><p class="subheading">Live transformer telemetry, 15-minute load forecast and protective controls.</p></div>
+      <div class="clock-panel"><span class="eyebrow">LOCAL SYSTEM TIME</span><strong id="clock">--:--:--</strong><span>All systems monitored</span></div>
+    </section>
+    <section class="metric-grid">
+      <article class="metric-card"><span>STREAM THROUGHPUT</span><strong id="stream-eps">0</strong><small>events / sec</small><div class="metric-foot"><b class="dot dot-green"></b> Simulator → Kafka → stream ETL</div></article>
+      <article class="metric-card"><span>CONSUMER LAG</span><strong id="lag">0</strong><small>messages</small><div class="metric-foot"><b class="dot dot-cyan"></b> Durable Kafka topics</div></article>
+      <article class="metric-card"><span>AI INFERENCE P95</span><strong id="ai-p95">0 ms</strong><small>15-minute forecast</small><div class="metric-foot"><b class="dot dot-green"></b> Target below 500 ms</div></article>
+      <article class="metric-card"><span>EVENT-TO-PUSH P95</span><strong id="e2e-p95">0 ms</strong><small>event time → WebSocket send</small><div class="metric-foot"><b class="dot dot-green"></b> Target below 3,000 ms</div></article>
+      <article class="metric-card"><span>LIVE CLIENTS</span><strong id="clients">0</strong><small>push connections</small><div class="metric-foot"><b class="dot dot-cyan"></b> WebSocket updates</div></article>
+    </section>
+    <section class="content-grid">
+      <article class="panel panel-wide">
+        <div class="panel-heading"><div><p class="eyebrow">NETWORK OVERVIEW</p><h2>Transformer loading</h2></div><span class="pill"><i></i> LIVE</span></div>
+        <div class="chart-wrap"><canvas id="load-chart" aria-label="Transformer load chart"></canvas></div>
+        <div class="legend"><span><i class="legend-cyan"></i> Actual load</span><span><i class="legend-purple"></i> 15-min forecast</span><span><i class="legend-line"></i> 90% control threshold</span></div>
+      </article>
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">RECENT GRID ALERTS</p><h2>Recent alerts</h2></div><span class="count-badge" id="alert-count">0</span></div>
+        <div id="alerts" class="alert-list"><div class="empty-state">Waiting for live telemetry…</div></div>
+      </article>
+    </section>
+    <section class="content-grid lower-grid">
+      <article class="panel panel-wide">
+        <div class="panel-heading"><div><p class="eyebrow">FEEDER TELEMETRY</p><h2>Feeder load</h2></div><span class="muted" id="last-update">Awaiting first event</span></div>
+        <div class="table-wrap"><table><thead><tr><th>FEEDER</th><th>LOAD</th><th>CAPACITY</th><th>UTILIZATION</th><th>STATUS</th></tr></thead><tbody id="feeders"><tr><td colspan="5" class="empty-state">Waiting for events from the simulator</td></tr></tbody></table></div>
+      </article>
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">PROTECTIVE CONTROL</p><h2>Transformer actions</h2></div></div>
+        <div id="transformers" class="transformer-list"><div class="empty-state">No transformer readings yet</div></div>
+      </article>
+    </section>
+    <footer><span>GRIDSENSE · REAL-TIME GRID OPERATIONS</span><span>Event-time windows · 120-second watermark · 3 Kafka partitions / topic</span></footer>
+  </main>
+</body>
+</html>
+

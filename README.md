@@ -2,6 +2,8 @@
 
 GridSense is a local, end-to-end smart-grid and EV charging telemetry demo based on the hackathon brief and the supplied Caltech ACN sessions.
 
+[![GridSense CI](https://github.com/whitehat-coder01/GridSense---team4/actions/workflows/ci.yml/badge.svg)](https://github.com/whitehat-coder01/GridSense---team4/actions/workflows/ci.yml)
+
 ## Architecture
 
 ```mermaid
@@ -111,9 +113,31 @@ The API service must be able to reach the Saarthi endpoint.
 
 The reporter reads live simulator, Kafka, stream, hot-write, AI scoring, lag, and WebSocket metrics from Redis, and the latest Gold row and data-quality counts from the batch report. Do not send fabricated performance values: the current default simulator rate is intentionally low, and high-throughput targets require a measured run.
 
-## Tests
+## Tests and Continuous Integration
 
-```powershell
-python -m unittest discover -s tests
-```
+Install the project and development dependencies:
+
+    python -m pip install -e ".[dev]"
+
+Run the unit test suite:
+
+    python -m unittest discover -s tests -v
+
+GitHub Actions automatically validates pull requests
+and pushes to the main branch.
+
+The CI workflow includes:
+
+- Python 3.11 and 3.12 compatibility testing
+- Dependency installation and validation
+- Environment template security checks
+- Python compilation checks
+- Automated unit tests
+- Docker Compose validation
+- Docker image build
+- Redis and FastAPI smoke testing
+- Consumer and operations dashboard availability
+
+The CI workflow does not require real Saarthi credentials
+and does not deploy the application.
 

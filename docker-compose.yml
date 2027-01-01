@@ -97,6 +97,7 @@ services:
     command: ["python", "-m", "app.processor"]
     environment:
       KAFKA_BOOTSTRAP_SERVERS: kafka-1:9092,kafka-2:9092,kafka-3:9092
+      KAFKA_PARTITIONS: ${KAFKA_PARTITIONS:-3}
       REDIS_URL: redis://redis:6379/0
       DATA_DIR: /data
       KAFKA_GROUP_ID: gridsense-stream-v1
@@ -118,6 +119,7 @@ services:
     command: ["python", "-m", "app.simulator"]
     environment:
       KAFKA_BOOTSTRAP_SERVERS: kafka-1:9092,kafka-2:9092,kafka-3:9092
+      KAFKA_PARTITIONS: ${KAFKA_PARTITIONS:-3}
       REDIS_URL: redis://redis:6379/0
       SIMULATOR_EPS: ${SIMULATOR_EPS:-20}
       SIMULATOR_DUPLICATE_RATE: ${SIMULATOR_DUPLICATE_RATE:-0.01}

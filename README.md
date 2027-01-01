@@ -8,7 +8,7 @@ GridSense is a local, end-to-end smart-grid and EV charging telemetry demo based
 flowchart LR
   SIM[Python event simulator] -->|meter_reading| K[(3-broker Kafka)]
   SIM -->|charger_event| K
-  K -->|3 partitions per topic| ETL[Python stream ETL]
+  K -->|3 partitions per topic by default| ETL[Python stream ETL]
   ETL -->|dedup, validation, watermark, forecast| R[(Redis hot state)]
   ETL -->|Bronze JSONL| B[(Parquet cold data)]
   R --> API[FastAPI + WebSocket]
@@ -18,7 +18,30 @@ flowchart LR
   JOB --> G[Silver / Gold Parquet + versioned model]
 ```
 
-Kafka topics use three partitions, replication factor three, `acks=all`, and minimum in-sync replicas of two. This allows the streaming consumer to continue through the loss of one broker while retaining committed, replicated events. Redis AOF persists hot state. The stream worker manually commits consumer offsets only after its Redis and Bronze writes succeed; its Redis event-ID guard makes replay after a worker restart idempotent.
+New Kafka topics default to three partitions, replication factor three, `acks=all`, and minimum in-sync replicas of two. This allows the streaming consumer to continue through the loss of one broker while retaining committed, replicated events. Redis AOF persists hot state. The stream worker manually commits consumer offsets only after its Redis and Bronze writes succeed; its Redis event-ID guard makes replay after a worker restart idempotent.
+
+### Kafka Partition Configuration
+
+GridSense uses a three-broker Kafka KRaft cluster.
+
+Default configuration for newly created topics:
+
+| Setting | Value |
+|---|---|
+| Topics | meter_reading, charger_event |
+| Partitions per topic | 3 |
+| Replication factor | 3 |
+| Minimum in-sync replicas | 2 |
+
+The partition count can be configured using
+`KAFKA_PARTITIONS` in the local `.env` file.
+
+Existing Kafka topics retain their current partition count.
+The application reports actual partition counts during
+startup and warns if they differ from the configured count.
+
+Changing `KAFKA_PARTITIONS` does not automatically resize
+existing topics or delete their data.
 
 ## Run locally
 
@@ -43,7 +66,7 @@ The simulator target is combined events per second across both topics. It adds m
 ## Pipeline behavior
 
 - **Event simulator:** emits `meter_reading` and `charger_event` JSON, configurable rate and noise/late/duplicate probabilities.
-- **Kafka ingestion:** persistent three-node KRaft cluster; each topic is created with three partitions and replication factor three.
+- **Kafka ingestion:** persistent three-node KRaft cluster; new topics default to three partitions and replication factor three.
 - **Stream ETL:** schema validation, Redis event-ID deduplication, reference enrichment (feeder/transformer capacity and tariff), live transformer/feeder state, one-minute event-time windows, and a 120-second watermark. It emits tamper/overload alerts, publishes charger-limit control state at the 90% threshold, and computes a lightweight 15-minute transformer load forecast on each meter event.
 - **Hot and cold stores:** Redis holds live meter, charger, transformer, feeder, alert, and booking state. The worker appends raw validated events to date-partitioned Bronze JSONL.
 - **Batch ETL:** the batch service runs once at startup and once per configured interval (daily by default). It writes Bronze/Silver/Gold Parquet tables, a data-quality report, hourly feeder consumption/peak/outage estimates, charger utilization, and a versioned Isolation Forest when enough meter history is available.

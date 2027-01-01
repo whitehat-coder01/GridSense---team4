@@ -14,6 +14,9 @@ SAARTHI_API_KEY = os.getenv("SAARTHI_API_KEY", "")
 METER_TOPIC = "meter_reading"
 CHARGER_TOPIC = "charger_event"
 TOPICS = (METER_TOPIC, CHARGER_TOPIC)
-PARTITIONS = int(os.getenv("KAFKA_PARTITIONS", "6"))
+PARTITIONS = int(os.getenv("KAFKA_PARTITIONS", "3"))
+
+if PARTITIONS < 1:
+    raise ValueError("KAFKA_PARTITIONS must be at least 1")
 REPLICATION_FACTOR = int(os.getenv("KAFKA_REPLICATION_FACTOR", "3"))
 WATERMARK_DELAY_SECONDS = 120

@@ -63,7 +63,28 @@ Batch outputs and trained model versions are in the `gridsense-data` Docker volu
 
 ## Telemetry and credentials
 
-The optional Saarthi beacon reporter is disabled by default. To enable it, set `SAARTHI_BEACON_ENABLED=true`, `SAARTHI_BEACON_KEY`, and `SAARTHI_API_KEY` in your local `.env`, then recreate the API service. It submits measured pipeline metrics every 10 seconds; the beacon key and API key are not stored in source control. The API service must be able to reach the Saarthi endpoint.
+### Saarthi Beacon Integration
+
+The Saarthi beacon reporter is optional and disabled by default.
+
+To enable the integration:
+
+1. Obtain authorized credentials from the Saarthi administrator.
+2. Configure the following variables in your local `.env` file:
+   - `SAARTHI_BEACON_ENABLED=true`
+   - `SAARTHI_BEACON_KEY`
+   - `SAARTHI_API_KEY`
+3. Recreate the API container:
+
+   ```powershell
+   docker compose up -d --force-recreate api
+   ```
+
+The reporter submits measured pipeline metrics every 10 seconds.
+
+Never commit real credentials or local environment files to Git.
+
+The API service must be able to reach the Saarthi endpoint.
 
 The reporter reads live simulator, Kafka, stream, hot-write, AI scoring, lag, and WebSocket metrics from Redis, and the latest Gold row and data-quality counts from the batch report. Do not send fabricated performance values: the current default simulator rate is intentionally low, and high-throughput targets require a measured run.
 
